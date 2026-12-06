@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تأسيس الصغار</title>
+<meta name="theme-color" content="#1B7F79">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تأسيس الصغار">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#17302E;--teal:#1B7F79;--sun:#FFC845;--paper:#F5F9F6;--card:#fff;--berry:#C2456B;--line:#d9e6e0;--mut:#5c726f}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f2ef;--paper:#101c1b;--card:#182827;--line:#2a403d;--mut:#9bb3af}}
+*{box-sizing:border-box;margin:0}
+html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Cairo,Tahoma,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:16px;line-height:1.6}
+main{padding:16px 16px 110px;max-width:640px;width:100%;margin:0 auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;font:inherit;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabs button b{font-size:20px;line-height:1}
+.tabs button[aria-selected=true]{color:var(--teal);font-weight:800}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+section{display:none}section.on{display:block}
+h1{font-size:28px;font-weight:800;line-height:1.3}
+h2{font-size:20px;font-weight:800;margin:20px 0 8px}
+p{color:var(--mut)}
+.hero{background:var(--teal);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero p{color:#d6efeb;margin-top:6px}
+.hero .big{position:absolute;left:-6px;bottom:-34px;font-size:130px;font-weight:800;color:var(--sun);opacity:.9;line-height:1}
+.hero .btn{margin-top:14px;position:relative}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.sub i{font-style:normal;font-size:30px;font-weight:800;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#17302E}
+.sub:nth-child(2) i{background:#bfe6df}.sub:nth-child(3) i{background:#f3c6d4}.sub:nth-child(4) i{background:#d9d2f3}
+.sub span{font-weight:800}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:8px}
+.row b{display:block}
+.btn{display:inline-block;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;background:var(--sun);color:#17302E;cursor:pointer;text-decoration:none;text-align:center}
+.btn.dark{background:var(--teal);color:#fff}.btn.line{background:none;border:2px solid var(--teal);color:var(--teal)}
+.btn.full{display:block;width:100%;margin-top:10px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:0}
+.chip span{display:block;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.chip input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:4px 16px 16px;margin-top:16px}
+legend{font-weight:800;color:var(--teal);padding:0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--berry);font-size:14px;min-height:20px}
+input[aria-invalid=true]{border-color:var(--berry)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.chk input{width:22px;height:22px;margin-top:4px}
+.note{background:#fff4d1;color:#5b4500;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 4px;text-align:center}
+td:first-child{text-align:right;font-weight:600}
+td input{padding:8px 4px;text-align:center}
+.total{font-size:22px;font-weight:800;color:var(--teal);margin-top:10px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;display:none;z-index:9}
+@media(prefers-reduced-motion:no-preference){section.on{animation:in .25s}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="on">
+  <div class="hero"><h1>تأسيس سليم<br>لطفلك من أول خطوة</h1><p>حصص للأطفال من 3.5 إلى 10 سنوات</p><button class="btn" data-go="reg">سجّل بيانات طفلك</button><div class="big" aria-hidden="true">أ</div></div>
+  <h2>المواد</h2>
+  <div class="grid"><div class="sub"><i>أ</i><span>اللغة العربية</span></div><div class="sub"><i>٣</i><span>الحساب</span></div><div class="sub"><i>ق</i><span>القرآن الكريم</span></div><div class="sub"><i>د</i><span>التربية الدينية</span></div></div>
+  <h2>طرق الحصص</h2>
+  <div class="row"><b>حصة خصوصية بالمنزل</b><p>معلّم لطفلك وحده</p></div>
+  <div class="row"><b>حصة أونلاين</b><p>من البيت عبر الإنترنت</p></div>
+  <div class="row"><b>مجموعة صغيرة بالمنزل</b><p>أطفال في سن متقارب</p></div>
+  <div class="note">الأسعار تُحدد بالاتفاق مع ولي الأمر حسب المادة ونوع الحصة.</div>
+  <button class="btn dark full" data-go="reg">احجز موعد حصة</button>
+</section>
+
+<section id="reg">
+  <h1>التسجيل وحجز الحصة</h1>
+  <p>املأ البيانات مرة واحدة، ونتواصل معك لتأكيد الموعد.</p>
+  <fieldset><legend>بيانات الطالب</legend>
+    <label for="sn">اسم الطالب</label><input id="sn" autocomplete="off">
+    <div class="two"><div><label for="sage">السن</label><select id="sage"></select></div><div><label for="sg">النوع</label><select id="sg"><option>ولد</option><option>بنت</option></select></div></div>
+    <label for="sl">المرحلة الدراسية</label><select id="sl"><option>لم يلتحق بالحضانة</option><option>حضانة (KG1)</option><option>حضانة (KG2)</option><option>الصف الأول الابتدائي</option><option>الصف الثاني الابتدائي</option><option>الصف الثالث الابتدائي</option><option>الصف الرابع الابتدائي</option><option>الصف الخامس الابتدائي</option></select>
+    <label for="slv">مستوى الطالب الحالي</label><select id="slv"><option>مبتدئ تمامًا</option><option>يعرف بعض الأساسيات</option><option>يحتاج تقوية</option></select>
+    <label for="sh">ملاحظات عن الطفل (صحية أو سلوكية أو تعلّمية)</label><textarea id="sh" rows="2"></textarea>
+  </fieldset>
+  <fieldset><legend>بيانات ولي الأمر</legend>
+    <label for="pn">اسم ولي الأمر</label><input id="pn" autocomplete="name">
+    <label for="pr">صلة القرابة</label><select id="pr"><option>الأب</option><option>الأم</option><option>أخرى</option></select>
+    <label for="pph">رقم الواتساب</label><input id="pph" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <div class="err" id="eph"></div>
+    <label for="pa">المنطقة / العنوان (للحصص بالمنزل)</label><input id="pa" autocomplete="street-address">
+  </fieldset>
+  <fieldset><legend>الحصص المطلوبة</legend>
+    <label for="btype">نوع الحصة</label>
+    <select id="btype"><option>خصوصي بالمنزل</option><option>أونلاين</option><option>مجموعة بالمنزل</option></select>
+    <label>المواد</label><div class="chips" id="bsubs"></div>
+    <label>الأيام المناسبة</label><div class="chips" id="bdays"></div>
+    <label for="bt">الوقت المناسب</label><input id="bt" placeholder="مثال: بعد العصر من 4 إلى 6">
+    <label for="bs0">موعد البدء المفضل</label><input id="bs0" type="date">
+    <label for="bno">ملاحظات أخرى</label><textarea id="bno" rows="2"></textarea>
+  </fieldset>
+  <label class="chk"><input type="checkbox" id="ok"><span>أوافق على التواصل معي على الواتساب لتأكيد الموعد، وأن السعر يُحدد بالاتفاق.</span></label>
+  <div class="err" id="eall" role="alert"></div>
+  <button class="btn dark full" id="send">إرسال الطلب على واتساب</button>
+  <button class="btn line full" id="copy">نسخ البيانات</button>
+</section>
+
+<section id="teach">
+  <div id="lock">
+    <h1>وضع المعلم</h1><p>أدخل الرمز لعرض الأسعار والحاسبة.</p>
+    <label for="pin">الرمز</label><input id="pin" type="password" inputmode="numeric">
+    <button class="btn dark full" id="unlock">دخول</button>
+  </div>
+  <div id="panel" hidden>
+    <h1>أسعار الحصة الواحدة</h1>
+    <p>الخانات فارغة. اكتب السعر المتفق عليه، ويُحفظ على جهازك فقط.</p>
+    <table><thead><tr><th></th><th>خصوصي</th><th>أونلاين</th><th>مجموعة</th></tr></thead><tbody id="pt"></tbody></table>
+    <h2>حاسبة عرض السعر</h2>
+    <label for="qn">اسم العميل</label><input id="qn">
+    <label for="qt">نوع الحصة</label><select id="qt"><option value="0">خصوصي بالمنزل</option><option value="1">أونلاين</option><option value="2">مجموعة بالمنزل</option></select>
+    <label>المواد</label><div class="chips" id="qs"></div>
+    <label for="qc">عدد الحصص في الشهر لكل مادة</label><input id="qc" type="number" min="1" value="8" inputmode="numeric">
+    <div class="total" id="qr">—</div>
+    <button class="btn dark full" id="qcopy">نسخ العرض</button>
+    <button class="btn line full" id="lockb">قفل</button>
+  </div>
+</section>
+</main>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-go="home" aria-selected="true"><b>⌂</b>الرئيسية</button>
+  <button role="tab" data-go="reg" aria-selected="false"><b>✎</b>التسجيل والحجز</button>
+  <button role="tab" data-go="teach" aria-selected="false"><b>★</b>المعلم</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== إعدادات يمكنك تعديلها ===== */
+const CONFIG={
+  FORM_URL:"https://docs.google.com/forms/d/e/1FAIpQLSdN-F8g2s_iW8tqRAx6nEagTZL6oegOdABkrj_WZce5ida8BA/viewform",
+  WHATSAPP:"201283685090",      // رقمك بالصيغة الدولية بدون + مثال: 201001234567
+  PIN:"160889"        // غيّر رمز وضع المعلم
+};
+const SUBJ=["اللغة العربية","الحساب","القرآن الكريم","التربية الدينية"];
+const TYPES=["خصوصي بالمنزل","أونلاين","مجموعة بالمنزل"];
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const store={get:k=>safe(()=>JSON.parse(localStorage.getItem(k)),null),set:(k,v)=>safe(()=>localStorage.setItem(k,JSON.stringify(v)))};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===id));window.scrollTo(0,0);
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const chips=(box,items,name)=>$(box).innerHTML=items.map(x=>`<label class="chip"><input type="checkbox" name="${name}" value="${x}"><span>${x}</span></label>`).join('');
+chips('#bsubs',SUBJ,'bs');chips('#bdays',DAYS,'bd');chips('#qs',SUBJ,'qs');
+let ages='';for(let a=3.5;a<=10;a+=.5)ages+=`<option>${a%1?Math.floor(a)+' سنوات ونصف':a+' سنوات'}</option>`;$('#sage').innerHTML=ages;
+const checked=n=>$$(`input[name=${n}]:checked`).map(i=>i.value);
+const V=id=>$('#'+id).value.trim();
+function bookingText(){
+  return `طلب تسجيل وحجز جديد\n\nالطالب: ${V('sn')}\nالسن: ${V('sage')}\nالنوع: ${V('sg')}\nالمرحلة: ${V('sl')}\nالمستوى: ${V('slv')}\nملاحظات عن الطفل: ${V('sh')||'-'}\n\nولي الأمر: ${V('pn')} (${V('pr')})\nالواتساب: ${V('pph')}\nالعنوان: ${V('pa')||'-'}\n\nنوع الحصة: ${V('btype')}\nالمواد: ${checked('bs').join('، ')}\nالأيام: ${checked('bd').join('، ')||'-'}\nالوقت: ${V('bt')||'-'}\nموعد البدء: ${V('bs0')||'-'}\nملاحظات: ${V('bno')||'-'}`}
+function valid(){
+  const bad=[];const mark=(id,c)=>{$('#'+id).setAttribute('aria-invalid',!c);if(!c)bad.push(id)};
+  mark('sn',V('sn').length>1);mark('pn',V('pn').length>1);
+  const ph=V('pph').replace(/[\s-]/g,'');const okp=/^\+?\d{10,15}$/.test(ph);mark('pph',okp);
+  $('#eph').textContent=okp?'':'اكتب رقم صحيح من 10 أرقام أو أكثر';
+  let m=bad.length?'راجع الخانات المعلّمة بالأحمر':'';
+  if(!m&&!checked('bs').length)m='اختر مادة واحدة على الأقل';
+  if(!m&&!$('#ok').checked)m='وافق على الشرط الأخير للمتابعة';
+  $('#eall').textContent=m;if(bad.length)$('#'+bad[0]).focus();return !m}
+$('#send').onclick=()=>{if(!valid())return;location.href=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(bookingText())}`};
+$('#copy').onclick=()=>{if(valid())copy(bookingText())};
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ'),()=>toast('تعذّر النسخ'))}
+/* وضع المعلم */
+const prices=store.get('prices')||SUBJ.map(()=>['','','']);
+$('#pt').innerHTML=SUBJ.map((s,i)=>`<tr><td>${s}</td>${[0,1,2].map(j=>`<td><input inputmode="decimal" data-i="${i}" data-j="${j}" value="${prices[i][j]}" aria-label="${s} ${TYPES[j]}"></td>`).join('')}</tr>`).join('');
+$$('#pt input').forEach(e=>e.oninput=()=>{prices[e.dataset.i][e.dataset.j]=e.value;store.set('prices',prices);calc()});
+$('#unlock').onclick=()=>{if($('#pin').value===CONFIG.PIN){$('#lock').hidden=true;$('#panel').hidden=false;$('#pin').value=''}else toast('الرمز غير صحيح')};
+$('#lockb').onclick=()=>{$('#panel').hidden=true;$('#lock').hidden=false};
+let quote='';
+function calc(){const j=+$('#qt').value,c=+$('#qc').value||0,sel=checked('qs');
+  if(!sel.length){$('#qr').textContent='—';quote='';return}
+  let tot=0,lines=[],miss=false;
+  sel.forEach(s=>{const p=parseFloat(prices[SUBJ.indexOf(s)][j]);if(isNaN(p)){miss=true;lines.push(`${s}: يُحدد بالاتفاق`)}else{tot+=p*c;lines.push(`${s}: ${p} × ${c} = ${p*c}`)}});
+  $('#qr').textContent=miss?'أدخل السعر لكل مادة مختارة':`الإجمالي الشهري: ${tot}`;
+  quote=`عرض سعر - ${$('#qn').value}\nنوع الحصة: ${TYPES[j]}\n${lines.join('\n')}${miss?'':`\nالإجمالي الشهري: ${tot}`}`}
+['#qt','#qc','#qn'].forEach(s=>$(s).oninput=calc);$$('input[name=qs]').forEach(e=>e.onchange=calc);
+$('#qcopy').onclick=()=>{calc();quote?copy(quote):toast('اختر مادة أولًا')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
