@@ -106,7 +106,7 @@ td input{padding:8px 4px;text-align:center}
   </fieldset>
   <label class="chk"><input type="checkbox" id="ok"><span>أوافق على التواصل معي على الواتساب لتأكيد الموعد، وأن السعر يُحدد بالاتفاق.</span></label>
   <div class="err" id="eall" role="alert"></div>
-  <button class="btn dark full" id="send">إرسال الطلب على واتساب</button>
+  <button class="btn dark full" id="send">إرسال الطلب</button>
   <button class="btn line full" id="copy">نسخ البيانات</button>
 </section>
 
@@ -142,6 +142,7 @@ td input{padding:8px 4px;text-align:center}
 const CONFIG={
   FORM_URL:"https://docs.google.com/forms/d/e/1FAIpQLSdN-F8g2s_iW8tqRAx6nEagTZL6oegOdABkrj_WZce5ida8BA/viewform",
   WHATSAPP:"201283685090",      // رقمك بالصيغة الدولية بدون + مثال: 201001234567
+  SHEET_URL:"https://script.google.com/macros/s/AKfycbxHiSA019GC3dwZzjLS8wjVEoOjbTpzxeA94yFBXZk5KwMl1kx2hn-5GLcRmxRSKUPs3g/exec",     // رابط Google Apps Script (يُضاف بعد الخطوة 3)
   PIN:"160889"        // غيّر رمز وضع المعلم
 };
 const SUBJ=["اللغة العربية","الحساب","القرآن الكريم","التربية الدينية"];
@@ -170,7 +171,21 @@ function valid(){
   if(!m&&!checked('bs').length)m='اختر مادة واحدة على الأقل';
   if(!m&&!$('#ok').checked)m='وافق على الشرط الأخير للمتابعة';
   $('#eall').textContent=m;if(bad.length)$('#'+bad[0]).focus();return !m}
-$('#send').onclick=()=>{if(!valid())return;location.href=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(bookingText())}`};
+function payload(){return{student:V('sn'),age:V('sage'),gender:V('sg'),level:V('sl'),skill:V('slv'),childNotes:V('sh'),parent:V('pn'),relation:V('pr'),phone:V('pph'),address:V('pa'),type:V('btype'),subjects:checked('bs').join('، '),days:checked('bd').join('، '),time:V('bt'),start:V('bs0'),notes:V('bno')}}
+async function saveToSheet(){
+  if(!CONFIG.SHEET_URL)return false;
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+    await fetch(CONFIG.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload()),signal:ctl.signal,keepalive:true});
+    clearTimeout(t);return true;
+  }catch(e){return false}
+}
+$('#send').onclick=async()=>{if(!valid())return;
+  const b=$('#send');b.disabled=true;b.textContent='جارٍ الإرسال…';
+  const saved=await saveToSheet();
+  b.disabled=false;b.textContent='إرسال الطلب';
+  toast(saved?'تم حفظ الطلب، سيفتح الواتساب للتأكيد':'سيفتح الواتساب لإرسال الطلب');
+  setTimeout(()=>{location.href=`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(bookingText())}`},900)};
 $('#copy').onclick=()=>{if(valid())copy(bookingText())};
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ'),()=>toast('تعذّر النسخ'))}
 /* وضع المعلم */
